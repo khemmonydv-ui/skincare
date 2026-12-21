@@ -1,7 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Homepage
+Route::get('/', [ProductController::class, 'home'])->name('home');
+
+// Product list
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+
+Route::view('/products/create', 'products.create')
+    ->name('products.create');
